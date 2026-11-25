@@ -27,3 +27,16 @@ Dados de GPS capturados em diferentes dias e horários durante o deslocamento em
 │   └── AED_GPS_Leonardo/                       # Gráficos gerados na análise exploratória
 ├── relatorio/                                  # Versões do relatório final em artigo científico
 └── README.md
+```
+
+---
+
+## Equipe (PPI — 2026.2)
+
+Leonardo — Coleta GPX, AED, processamento, estruturação
+
+Kayllane — Coleta GPX, estruturação
+
+Membro 3 — 
+
+Membro 4 — 
