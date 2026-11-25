@@ -19,13 +19,11 @@ Dados de GPS capturados em diferentes dias e horários durante o deslocamento em
 
 ## Estrutura do Repositório
 
-> *Ajuste os nomes dos arquivos e pastas conforme a organização final do seu repositório.*
-
 ```text
-├── notebooks/
+├── script/
 │   └── analise_gps_biclustering_kmeans.ipynb   # Notebook principal (Google Colab)
-├── data/                                       # Arquivos .gpx (não versionar dados sensíveis, se aplicável)
+├── data/                                       # Arquivos .gpx (não versionar dados sensíveis! LGPD)
 ├── outputs/
 │   └── AED_GPS_Leonardo/                       # Gráficos gerados na análise exploratória
-├── requirements.txt
+├── relatorio/                                  # Versões do relatório final em artigo científico
 └── README.md
