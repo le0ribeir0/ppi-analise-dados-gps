@@ -1,4 +1,4 @@
-# Uso Comparativo entre os Algoritmos de Biclustering e K-Means para Análise de Dados de GPS
+# Uso comparativo entre os algoritmos de Biclustering e K-Means para análise de dados de GPS
 
 Projeto desenvolvido no âmbito da **PPI (2026.2)** no **IFMT**, focado na coleta, pré-processamento, análise exploratória e comparação de abordagens de agrupamento (**K-Means** e **Biclustering**, ambos planejados com **3 níveis**) aplicadas a trajetos registrados por GPS no deslocamento até o campus.
 
