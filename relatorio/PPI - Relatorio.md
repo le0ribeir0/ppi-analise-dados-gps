@@ -37,7 +37,12 @@ Após tratamento dos trajetos, foram extraídos três atributos operacionais e f
 
 	Para viabilizar o processamento pelos algoritmos de aprendizado não supervisionado, os registros foram organizados em uma matriz de dados $X\ \in \ {R}^{40x3}$
 
-$\\mathbf{X} = \\begin{bmatrix} x\_{1,1} & x\_{1,2} & x\_{1,3} \\\\ x\_{2,1} & x\_{2,2} & x\_{2,3} \\\\ \\vdots & \\vdots & \\vdots \\\\ x\_{40,1} & x\_{40,2} & x\_{40,3} \\end{bmatrix}$
+$\mathbf{X} = \begin{bmatrix} 
+x_{1,1} & x_{1,2} & x_{1,3} \\ 
+x_{2,1} & x_{2,2} & x_{2,3} \\ 
+\vdots & \vdots & \vdots \\ 
+x_{40,1} & x_{40,2} & x_{40,3} 
+\end{bmatrix}$
 
 <p>Onde cada linha $i\in \ \{1,\ 2,\ ...,\ 40\}$ representa um trajeto individual e cada coluna $j\in \ \{1,\ 2,\ 3\}$ representa um dos atributos operacionais extraídos (velocidade média, tempo e distância). Antes do agrupamento, os atributos foram normalizados (média zero e desvio padrão unitário) para assegurar que variáveis em escalas numéricas distintas e evitar distorções nos cálculos matemáticos.</p>
 	
@@ -48,8 +53,7 @@ $\\mathbf{X} = \\begin{bmatrix} x\_{1,1} & x\_{1,2} & x\_{1,3} \\\\ x\_{2,1} & x
 1) K-Means
 
 O *K-Means* é um algoritmo particional que agrupa os trajetos (linhas da matriz) minimizando a soma dos quadrados dos erros internos (Within-Cluster Sum of Squares \- WCSS). O algoritmo avalia a proximidade geométrica global entre os pontos e os centroides ${c}_{k}$ no espaço euclidiano tridimensional.   
-[![\\min \\sum\_{k=1}^{K} \\sum\_{i \\in \\mathcal{C}\_k} \\\| \\mathbf{x}\_i - \\mathbf{c}\_k \\\|\_2^2][image2]](https://saxarona.github.io/mathjax-viewer/?input=%5Cmin%20%5Csum_%7Bk%3D1%7D%5E%7BK%7D%20%5Csum_%7Bi%20%5Cin%20%5Cmathcal%7BC%7D_k%7D%20%5C%7C%20%5Cmathbf%7Bx%7D_i%20-%20%5Cmathbf%7Bc%7D_k%20%5C%7C_2%5E2#0)  
-	
+$\min \sum_{k=1}^{K} \sum_{i \in \mathcal{C}_k} \| \mathbf{x}_i - \mathbf{c}_k \|_2^2$	
 
 2) Biclustering por coclusterização espectral (*Spectra Coclustering*)
 
@@ -57,7 +61,7 @@ Para análise multidirecional, utilizou-se o algoritmo de coclusterização espe
 
 ## *2.4 Avaliação de desempenho dos modelos (Model Performance)*
 
-	Por se tratar de um estudo de aprendizado não supervisionado aplicado a dados de trajetos de GPS sem rotulagem prévia (*ground truth*), a validação e a comparação do desempenho entre o K-Means e a Coclusterização Espectral foram conduzidas quantitativamente. Para isso, empregaram-se métricas baseadas nos conceitos de coesão interna, separação geométrica e dispersão matricial.
+Por se tratar de um estudo de aprendizado não supervisionado aplicado a dados de trajetos de GPS sem rotulagem prévia (*ground truth*), a validação e a comparação do desempenho entre o K-Means e a Coclusterização Espectral foram conduzidas quantitativamente. Para isso, empregaram-se métricas baseadas nos conceitos de coesão interna, separação geométrica e dispersão matricial.
 
 1) Dispersão Intra-cluster (**${W}_{k}$**) e Inter-cluster (${B}_{k}$)
 
@@ -65,13 +69,13 @@ A estrutura das partições geradas por ambos os modelos foi mensurada a partir 
 
 **Dispersão Intra cluster (${W}_{k}$ \- coesão interna):** mensura a variância e a compactação dentro dos grupos calculados a soma das distâncias quadráticas de cada trajeto (${x}_{i}$) até o centroide (${c}_{i}$) do seu respectivo cluster: 
 
-[![W\_k = \\sum\_{k=1}^{K} \\sum\_{i \\in \\mathcal{C}\_k} \\\|\\mathbf{x}\_i - \\mathbf{c}\_k\\\|\_2^2][image3]](https://saxarona.github.io/mathjax-viewer/?input=W_k%20%3D%20%5Csum_%7Bk%3D1%7D%5E%7BK%7D%20%5Csum_%7Bi%20%5Cin%20%5Cmathcal%7BC%7D_k%7D%20%5C%7C%5Cmathbf%7Bx%7D_i%20-%20%5Cmathbf%7Bc%7D_k%5C%7C_2%5E2#0)
+$W_k = \sum_{k=1}^{K} \sum_{i \in \mathcal{C}_k} \|\mathbf{x}_i - \mathbf{c}_k\|_2^2$
 
 Valores menores de **${W}_{k}$** indicam grupos mais coesos e homogêneos, refletindo trajetos com características físicas e operacionais muito próximas entre si. 
 
 **Dispersão Inter-cluster (${B}_{k}$ \- separação externa):** mensura a distância entre o centroide de cada cluster (${c}_{k}$) e o centroide global de toda a amostra, ponderada pelo número de trajetos (**${n}_{k}$**) alocados no grupo.
 
-[![B\_k = \\sum\_{k=1}^{K} n\_k \\\|\\mathbf{c}\_k - \\mathbf{\\bar{x}}\\\|\_2^2][image4]](https://saxarona.github.io/mathjax-viewer/?input=B_k%20%3D%20%5Csum_%7Bk%3D1%7D%5E%7BK%7D%20n_k%20%5C%7C%5Cmathbf%7Bc%7D_k%20-%20%5Cmathbf%7B%5Cbar%7Bx%7D%7D%5C%7C_2%5E2#0)
+$B_k = \sum_{k=1}^{K} n_k \|\mathbf{c}_k - \bar{\mathbf{x}}\|_2^2$
 
 Valores menores de **${B}_{k}$** indicam grupos bem delimitados e com maior afastamento geométrico no espaço de atributos.
 
@@ -102,8 +106,6 @@ O coeficiente de silhueta global do modelo (**$S$**) corresponde à média aritm
 
 # **RESULTADO E DISCUSSÕES** 
 
-	
-
 ## *3.1 Visão geral dos resultados*
 
 A análise dos deslocamentos urbanos em direção ao campus do IFMT \- Várzea Grande, no período vespertino-noturno, particionadas em k \= 3 clusters, permitiu contrastar o comportamento de uma abordagem particional euclidiana (K-Means) e de uma formulação espectral matricial (Coclusteriação Espectral)  sob condições operacionais não controladas de tráfego, com partidas assíncronas e escolha dinâmica de rotas.  
@@ -128,7 +130,7 @@ A análise das médias por grupo e da dispersão da velocidade evidencia perfis 
 
 **Figura 1\.** Relação entre distância e tempo por Biclustering
 
-![][image5]
+![Figura01](../outputs/AED_GPS_FULL/biclustering_distxtemp.png)
 
 O contraste mais relevante produzido pelo biclustering reside na diferenciação entre os clusters 0 e 2: para extensões médias semelhantes (Figura 2). A redução da velocidade média amplia substancialmente o tempo de deslocamento ao campus. Esse comportamento corrobora a literatura de mineração de trajetórias e mobilidade urbana baseada em biclustering ao demonstrar que a análise matricial e subespacial auxilia na identificação de regimes de perda de fluidez que não se traduzem em grandes variações de distância percorrida (Neves et al., 2022; Zheng, 2015). Assim, mesmo que as métricas globais euclidianas favoreçam o K-means, a Coclusterização Espectral agrega valor analítico ao explicar a relação de fluidez, duração e extensão dos trajetos em ambientes urbanos dinâmicos.
 
