@@ -12,24 +12,24 @@ A aplicação de técnicas de biclustering e do algoritmo K-Means viabiliza a av
 
 # **INTRODUÇÃO**
 
-A rápida expansão dos centros urbanos e a complexidade da infraestrutura viária tornaram a mobilidade urbana sustentável um dos maiores desafios das cidades contemporâneas (Neves et al., 2022). Nesse cenário, a disseminação de dispositivos de navegação por satélite e receptores de Sistema de Posicionamento Global (GPS) viabilizou a captura contínua de trajetórias espaço-temporais de deslocamento.  
-A mineração de dados de trajetórias emergiu como um campo de pesquisa interdisciplinar que transforma registros brutos de localização em conhecimento acionável para o planejamento viário, monitoramento de tráfego e gestão do transporte urbano (Zheng, 2015). No contexto do deslocamento viário, a análise de trajetórias de GPS permite mapear rotas reais, identificar horários críticos de adensamento viário e quantificar oscilações de velocidade em diferentes condições operacionais, superando as limitações de pesquisas estáticas por questionário.  
-Para interpretar grandes volumes de dados de mobilidade sem rótulos prévios (*ground truth*), utilizam-se tradicionalmente algoritmos de aprendizado não supervisionado (*clustering*), viabilizando a identificação autônoma de padrões de deslocamento e estruturas de tráfego (Kan et al., 2024). O algoritmo *K-Means* é a técnica particional mais difundida, fundamentando-se na minimização da soma dos quadrados dos erros internos para agrupar as trajetórias com base na proximidade geométrica global entre os pontos no espaço euclidiano .  
-No entanto, em cenários de mobilidade urbana caracterizados por rotas não pré-determinadas, variações aleatórias nos horários de partida e oscilações de velocidade decorrentes de retenções no trânsito, a avaliação de atributos por uma métrica global homogênea pode ocultar padrões locais relevantes (Sun et al., 2019). As trajetórias podem apresentar comportamentos semelhantes apenas em subconjuntos específicos de atributos espaço-temporais ou operacionais (Bosi et al., 2026).  
-Para contornar essa restrição, o Biclustering ou Coclusterização propõe a segmentação simultânea das linhas (trajetos) e colunas (atributos) de uma matriz de dados. Técnicas espectrais de coclusterização constroem grafos bipartidos e utilizam a decomposição em valores singulares para projetar os dados em subespaços de menor dimensão, identificando submatrizes e blocos diagonais homogêneos (Fraiman & Li, 2020). Essa abordagem bi-dimensional permite mapear como os subconjuntos específicos de percursos se correlacionam com conjuntos específicos de atributos físicos e operacionais (como distância, duração e velocidade média).  
-O objetivo geral deste trabalho é avaliar e comparar o desempenho dos algoritmos *K-Means* (agrupamento tradicional global) e Coclusterização Espectral (biclustering subespacial) na identificação de perfis de deslocamento urbano no período vespertino-noturno, direcionados a um destino em comum (*campus* universitário).
+<p>A rápida expansão dos centros urbanos e a complexidade da infraestrutura viária tornaram a mobilidade urbana sustentável um dos maiores desafios das cidades contemporâneas (Neves et al., 2022). Nesse cenário, a disseminação de dispositivos de navegação por satélite e receptores de Sistema de Posicionamento Global (GPS) viabilizou a captura contínua de trajetórias espaço-temporais de deslocamento.</p>
+<p>A mineração de dados de trajetórias emergiu como um campo de pesquisa interdisciplinar que transforma registros brutos de localização em conhecimento acionável para o planejamento viário, monitoramento de tráfego e gestão do transporte urbano (Zheng, 2015). No contexto do deslocamento viário, a análise de trajetórias de GPS permite mapear rotas reais, identificar horários críticos de adensamento viário e quantificar oscilações de velocidade em diferentes condições operacionais, superando as limitações de pesquisas estáticas por questionário.</p>
+<p>Para interpretar grandes volumes de dados de mobilidade sem rótulos prévios (*ground truth*), utilizam-se tradicionalmente algoritmos de aprendizado não supervisionado (*clustering*), viabilizando a identificação autônoma de padrões de deslocamento e estruturas de tráfego (Kan et al., 2024). O algoritmo *K-Means* é a técnica particional mais difundida, fundamentando-se na minimização da soma dos quadrados dos erros internos para agrupar as trajetórias com base na proximidade geométrica global entre os pontos no espaço euclidiano.</p>  
+<p>No entanto, em cenários de mobilidade urbana caracterizados por rotas não pré-determinadas, variações aleatórias nos horários de partida e oscilações de velocidade decorrentes de retenções no trânsito, a avaliação de atributos por uma métrica global homogênea pode ocultar padrões locais relevantes (Sun et al., 2019). As trajetórias podem apresentar comportamentos semelhantes apenas em subconjuntos específicos de atributos espaço-temporais ou operacionais (Bosi et al., 2026).</p>
+<p>Para contornar essa restrição, o Biclustering ou Coclusterização propõe a segmentação simultânea das linhas (trajetos) e colunas (atributos) de uma matriz de dados. Técnicas espectrais de coclusterização constroem grafos bipartidos e utilizam a decomposição em valores singulares para projetar os dados em subespaços de menor dimensão, identificando submatrizes e blocos diagonais homogêneos (Fraiman & Li, 2020). Essa abordagem bi-dimensional permite mapear como os subconjuntos específicos de percursos se correlacionam com conjuntos específicos de atributos físicos e operacionais (como distância, duração e velocidade média).</p>
+<p>O objetivo geral deste trabalho é avaliar e comparar o desempenho dos algoritmos *K-Means* (agrupamento tradicional global) e Coclusterização Espectral (biclustering subespacial) na identificação de perfis de deslocamento urbano no período vespertino-noturno, direcionados a um destino em comum (*campus* universitário).</p>
 
 # **MATERIAIS E MÉTODOS**
 
 ## *2.1 Coleta de dados de GPS*
 
-	Ao longo de 28 dias de monitoramento, os deslocamentos urbanos em direção ao campus do Instituto Federal de Mato Grosso (IFMT) \- Várzea Grande foram registrados sob múltiplas condições operacionais de tráfego no período vespertino-noturno. As rotas realizadas no trajeto foram escolhidas dinamicamente pelos condutores em função das condições de trânsito, as partidas ocorreram em horários não fixados em diferentes pontos de origem da cidade.  
-	Para registro dos deslocamentos utilizou-se rastreador de GPS instalado no aparelho celular, configurado para registro a cada 5 segundos (latitude, longitude, carimbos de data/hora).
+<p>Ao longo de 28 dias de monitoramento, os deslocamentos urbanos em direção ao campus do Instituto Federal de Mato Grosso (IFMT) \- Várzea Grande foram registrados sob múltiplas condições operacionais de tráfego no período vespertino-noturno. As rotas realizadas no trajeto foram escolhidas dinamicamente pelos condutores em função das condições de trânsito, as partidas ocorreram em horários não fixados em diferentes pontos de origem da cidade.</p>
+<p>Para registro dos deslocamentos utilizou-se rastreador de GPS instalado no aparelho celular, configurado para registro a cada 5 segundos (latitude, longitude, carimbos de data/hora).</p>
 
 ## *2.2 Pré-processamento e estruturação dos dados*
 
-	Os dados brutos foram extraídos do aparelho celular e submetidos a uma etapa de filtragem e higienização para remoção de eventuais ruídos de sinal (pontos com saltos discrepantes decorrentes de perda de conexão de satélite).   
-	Após tratamento dos trajetos, foram extraídos três atributos operacionais e físicos fundamentais:
+<p>Os dados brutos foram extraídos do aparelho celular e submetidos a uma etapa de filtragem e higienização para remoção de eventuais ruídos de sinal (pontos com saltos discrepantes decorrentes de perda de conexão de satélite).</p>
+Após tratamento dos trajetos, foram extraídos três atributos operacionais e físicos fundamentais:
 
 1. Distância total (d): extensão do percurso realizado, expresso em quilômetros (km)  
 2. Tempo de percurso/duração (t): tempo total despendido no deslocamento, expresso em minutos (min)  
@@ -37,14 +37,13 @@ O objetivo geral deste trabalho é avaliar e comparar o desempenho dos algoritmo
 
 	Para viabilizar o processamento pelos algoritmos de aprendizado não supervisionado, os registros foram organizados em uma matriz de dados $X\ \in \ {R}^{40x3}$
 
-[![\\mathbf{X} = \\begin{bmatrix} x\_{1,1} & x\_{1,2} & x\_{1,3} \\\\ x\_{2,1} & x\_{2,2} & x\_{2,3} \\\\ \\vdots & \\vdots & \\vdots \\\\ x\_{40,1} & x\_{40,2} & x\_{40,3} \\end{bmatrix}][image1]](https://saxarona.github.io/mathjax-viewer/?input=%5Cmathbf%7BX%7D%20%3D%20%5Cbegin%7Bbmatrix%7D%20x_%7B1%2C1%7D%20%26%20x_%7B1%2C2%7D%20%26%20x_%7B1%2C3%7D%20%5C%5C%20x_%7B2%2C1%7D%20%26%20x_%7B2%2C2%7D%20%26%20x_%7B2%2C3%7D%20%5C%5C%20%5Cvdots%20%26%20%5Cvdots%20%26%20%5Cvdots%20%5C%5C%20x_%7B40%2C1%7D%20%26%20x_%7B40%2C2%7D%20%26%20x_%7B40%2C3%7D%20%5Cend%7Bbmatrix%7D#0)
+$\\mathbf{X} = \\begin{bmatrix} x\_{1,1} & x\_{1,2} & x\_{1,3} \\\\ x\_{2,1} & x\_{2,2} & x\_{2,3} \\\\ \\vdots & \\vdots & \\vdots \\\\ x\_{40,1} & x\_{40,2} & x\_{40,3} \\end{bmatrix}$
 
-	Onde cada linha $i\in \ \{1,\ 2,\ ...,\ 40\}$ representa um trajeto individual e cada coluna $j\in \ \{1,\ 2,\ 3\}$ representa um dos atributos operacionais extraídos (velocidade média, tempo e distância). Antes do agrupamento, os atributos foram normalizados (média zero e desvio padrão unitário) para assegurar que variáveis em escalas numéricas distintas e evitar distorções nos cálculos matemáticos.  
+<p>Onde cada linha $i\in \ \{1,\ 2,\ ...,\ 40\}$ representa um trajeto individual e cada coluna $j\in \ \{1,\ 2,\ 3\}$ representa um dos atributos operacionais extraídos (velocidade média, tempo e distância). Antes do agrupamento, os atributos foram normalizados (média zero e desvio padrão unitário) para assegurar que variáveis em escalas numéricas distintas e evitar distorções nos cálculos matemáticos.</p>
 	
-
 ## *2.3 Algoritmo de agrupamento (Clustering e Biclustering)*
 
-	Para identificar os perfis de deslocamento e comparar o comportamento das técnicas de agrupamento, aplicou-se dois algoritmos distintos segmentando a base em 3 grupos principais:
+<p>Para identificar os perfis de deslocamento e comparar o comportamento das técnicas de agrupamento, aplicou-se dois algoritmos distintos segmentando a base em 3 grupos principais:</p>
 
 1) K-Means
 
