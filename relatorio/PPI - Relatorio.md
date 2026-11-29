@@ -14,10 +14,10 @@ A aplicação de técnicas de biclustering e do algoritmo K-Means viabiliza a av
 
 <p>A rápida expansão dos centros urbanos e a complexidade da infraestrutura viária tornaram a mobilidade urbana sustentável um dos maiores desafios das cidades contemporâneas (Neves et al., 2022). Nesse cenário, a disseminação de dispositivos de navegação por satélite e receptores de Sistema de Posicionamento Global (GPS) viabilizou a captura contínua de trajetórias espaço-temporais de deslocamento.</p>
 <p>A mineração de dados de trajetórias emergiu como um campo de pesquisa interdisciplinar que transforma registros brutos de localização em conhecimento acionável para o planejamento viário, monitoramento de tráfego e gestão do transporte urbano (Zheng, 2015). No contexto do deslocamento viário, a análise de trajetórias de GPS permite mapear rotas reais, identificar horários críticos de adensamento viário e quantificar oscilações de velocidade em diferentes condições operacionais, superando as limitações de pesquisas estáticas por questionário.</p>
-<p>Para interpretar grandes volumes de dados de mobilidade sem rótulos prévios (*ground truth*), utilizam-se tradicionalmente algoritmos de aprendizado não supervisionado (*clustering*), viabilizando a identificação autônoma de padrões de deslocamento e estruturas de tráfego (Kan et al., 2024). O algoritmo *K-Means* é a técnica particional mais difundida, fundamentando-se na minimização da soma dos quadrados dos erros internos para agrupar as trajetórias com base na proximidade geométrica global entre os pontos no espaço euclidiano.</p>  
+<p>Para interpretar grandes volumes de dados de mobilidade sem rótulos prévios (_ground truth_), utilizam-se tradicionalmente algoritmos de aprendizado não supervisionado (_clustering_), viabilizando a identificação autônoma de padrões de deslocamento e estruturas de tráfego (Kan et al., 2024). O algoritmo K-Means é a técnica particional mais difundida, fundamentando-se na minimização da soma dos quadrados dos erros internos para agrupar as trajetórias com base na proximidade geométrica global entre os pontos no espaço euclidiano.</p>  
 <p>No entanto, em cenários de mobilidade urbana caracterizados por rotas não pré-determinadas, variações aleatórias nos horários de partida e oscilações de velocidade decorrentes de retenções no trânsito, a avaliação de atributos por uma métrica global homogênea pode ocultar padrões locais relevantes (Sun et al., 2019). As trajetórias podem apresentar comportamentos semelhantes apenas em subconjuntos específicos de atributos espaço-temporais ou operacionais (Bosi et al., 2026).</p>
 <p>Para contornar essa restrição, o Biclustering ou Coclusterização propõe a segmentação simultânea das linhas (trajetos) e colunas (atributos) de uma matriz de dados. Técnicas espectrais de coclusterização constroem grafos bipartidos e utilizam a decomposição em valores singulares para projetar os dados em subespaços de menor dimensão, identificando submatrizes e blocos diagonais homogêneos (Fraiman & Li, 2020). Essa abordagem bi-dimensional permite mapear como os subconjuntos específicos de percursos se correlacionam com conjuntos específicos de atributos físicos e operacionais (como distância, duração e velocidade média).</p>
-<p>O objetivo geral deste trabalho é avaliar e comparar o desempenho dos algoritmos *K-Means* (agrupamento tradicional global) e Coclusterização Espectral (biclustering subespacial) na identificação de perfis de deslocamento urbano no período vespertino-noturno, direcionados a um destino em comum (*campus* universitário).</p>
+<p>O objetivo geral deste trabalho é avaliar e comparar o desempenho dos algoritmos K-Means (agrupamento tradicional global) e Coclusterização Espectral (biclustering subespacial) na identificação de perfis de deslocamento urbano no período vespertino-noturno, direcionados a um destino em comum (*campus* universitário).</p>
 
 # **MATERIAIS E MÉTODOS**
 
@@ -52,8 +52,9 @@ x_{40,1} & x_{40,2} & x_{40,3}
 
 1) K-Means
 
-O *K-Means* é um algoritmo particional que agrupa os trajetos (linhas da matriz) minimizando a soma dos quadrados dos erros internos (Within-Cluster Sum of Squares \- WCSS). O algoritmo avalia a proximidade geométrica global entre os pontos e os centroides ${c}_{k}$ no espaço euclidiano tridimensional.   
-$\min \sum_{k=1}^{K} \sum_{i \in \mathcal{C}_k} \| \mathbf{x}_i - \mathbf{c}_k \|_2^2$	
+O *K-Means* é um algoritmo particional que agrupa os trajetos (linhas da matriz) minimizando a soma dos quadrados dos erros internos (Within-Cluster Sum of Squares \- WCSS). O algoritmo avalia a proximidade geométrica global entre os pontos e os centroides ${c}_{k}$ no espaço euclidiano tridimensional.  
+
+$$\min \sum_{k=1}^{K} \sum_{i \in \mathcal{C}_k} \| \mathbf{x}_i - \mathbf{c}_k \|_2^2$$
 
 2) Biclustering por coclusterização espectral (*Spectra Coclustering*)
 
@@ -108,8 +109,8 @@ O coeficiente de silhueta global do modelo (**$S$**) corresponde à média aritm
 
 ## *3.1 Visão geral dos resultados*
 
-A análise dos deslocamentos urbanos em direção ao campus do IFMT \- Várzea Grande, no período vespertino-noturno, particionadas em k \= 3 clusters, permitiu contrastar o comportamento de uma abordagem particional euclidiana (K-Means) e de uma formulação espectral matricial (Coclusteriação Espectral)  sob condições operacionais não controladas de tráfego, com partidas assíncronas e escolha dinâmica de rotas.  
-Na validação interna não supervisionada, o K-Means superou a Coclusterização Espectral em todas as métricas globais de qualidade geométrica avaliadas. A Tabela 1 sintetiza os indicadores comparativos de desempenho extraídos da matriz normalizada de atributos operacionais (distância em quilômetros, duração em minutos e velocidade média em km/h).
+<p>A análise dos deslocamentos urbanos em direção ao campus do IFMT - Várzea Grande, no período vespertino-noturno, particionadas em k \= 3 clusters, permitiu contrastar o comportamento de uma abordagem particional euclidiana (K-Means) e de uma formulação espectral matricial (Coclusteriação Espectral) sob condições operacionais não controladas de tráfego, com partidas assíncronas e escolha dinâmica de rotas.</p>
+<p>Na validação interna não supervisionada, o K-Means superou a Coclusterização Espectral em todas as métricas globais de qualidade geométrica avaliadas. A Tabela 1 sintetiza os indicadores comparativos de desempenho extraídos da matriz normalizada de atributos operacionais (distância em quilômetros, duração em minutos e velocidade média em km/h).</p>
 
 **Tabela 1\.** Critérios comparativos de desempenho entre o K-Means e o Biclustering.
 
@@ -128,15 +129,15 @@ A aplicação da coclusterização espectral à matriz, distância ($km$), dura�
 
 A análise das médias por grupo e da dispersão da velocidade evidencia perfis operacionais bem diferenciados. O cluster 0 caracterizou-se por possuir a maior velocidade média, aproximadamente 46,4 km/h; menor duração 18,7 minutos; e distância de 11,2 km, evidenciando percursos mais diretos ou com menor retenção viária no período vespertino-noturno. O cluster 1 reuniu os trajetos com duração média de 35,2 minutos; velocidade 41,8 km/h; e maior trajeto 17,3 km; o que reflete origens mais distantes e maior exposição acumulada ao tráfego. O cluster 2 apresenta menor distância média 9,12 km; maior duração, cerca de 37,1 minutos e velocidade intermediária 42,0 km/h, indicando percursos mais diretos com maior retenção e gargalos viários no período vespertino-noturno (Figura 1).
 
-**Figura 1\.** Relação entre distância e tempo por Biclustering
+**Figura 1.** Relação entre distância e tempo por Biclustering
 
 ![Figura01](../outputs/AED_GPS_FULL/biclustering_distxtemp.png)
 
 O contraste mais relevante produzido pelo biclustering reside na diferenciação entre os clusters 0 e 2: para extensões médias semelhantes (Figura 2). A redução da velocidade média amplia substancialmente o tempo de deslocamento ao campus. Esse comportamento corrobora a literatura de mineração de trajetórias e mobilidade urbana baseada em biclustering ao demonstrar que a análise matricial e subespacial auxilia na identificação de regimes de perda de fluidez que não se traduzem em grandes variações de distância percorrida (Neves et al., 2022; Zheng, 2015). Assim, mesmo que as métricas globais euclidianas favoreçam o K-means, a Coclusterização Espectral agrega valor analítico ao explicar a relação de fluidez, duração e extensão dos trajetos em ambientes urbanos dinâmicos.
 
-**Figura 2\.** Perfil médio das variáveis em cada cluster Biclustering
+**Figura 2.** Perfil médio das variáveis em cada cluster Biclustering
 
-![][image6]
+![Figura02](../outputs/AED_GPS_FULL/biclustering.png)
 
 ## *3.2 Caracterização dos grupos obtidos por K-Means*
 
@@ -144,11 +145,11 @@ Quando a mesma base normalizada foi particionada em três grupos pelo K-Means, a
 
 A inspeção conjunta dos perfis médios e da distribuição de velocidade média evidencia três regimes de deslocamento distintos: O cluster 0 corresponde ao perfil mais frequente, que reúne um subconjunto de trajetos rápidos (50,2 km/h) e de distância intermediária (16,3 km) e duração intermediária (23,5 minutos), refletindo condições de menor resistência ao fluxo viário no período analisado. O cluster 1 agrupa os percursos mais longos e demorados, com distância média de 22,9 km, duração elevada (48,4 minutos) e velocidade intermediária (43,1 Km/h), o que indica origens especialmente mais distantes cuja penalização temporal deriva primordialmente da extensão do trajeto. Já o cluster 2, corresponde a trajetos de menor distância (cerca de 10,0 km), duração reduzida (20,5 minutos) e velocidade média em torno de 43,0 km/h, sugerindo percursos mais próximos ao destino e submetidos a interrupções de fluxo, como semáforos e convergências viárias.
 
-Os resultados do K-Means sugere que a avaliação holística de cada trajetória como um ponto no espaço [![\\mathbb{R}^3][image7]](https://saxarona.github.io/mathjax-viewer/?input=%5Cmathbb%7BR%7D%5E3#0) padronizado é eficaz para isolar tanto os deslocamentos mais rápidos quanto os percursos de maior extensão espacial. Entretanto, a concentração de mais da metade da amostra no cluster 0 indica que a trajetórias com perfis de velocidade maiores e distâncias intermediárias podem ser agregadas sob um mesmo centróide em razão da proximidade euclidiana global, podendo obscurecer nuances operacionais entre trechos mais curtos e congestionados e trechos ligeiramente mais longos com fluxo mais uniforme (Figura 3).
+Os resultados do K-Means sugere que a avaliação holística de cada trajetória como um ponto no espaço $\mathbb{R}^3$ padronizado é eficaz para isolar tanto os deslocamentos mais rápidos quanto os percursos de maior extensão espacial. Entretanto, a concentração de mais da metade da amostra no cluster 0 indica que a trajetórias com perfis de velocidade maiores e distâncias intermediárias podem ser agregadas sob um mesmo centróide em razão da proximidade euclidiana global, podendo obscurecer nuances operacionais entre trechos mais curtos e congestionados e trechos ligeiramente mais longos com fluxo mais uniforme (Figura 3).
 
-Figura 3\. Relação entre velocidade e distância agrupadas por K-Means
+**Figura 3.** Relação entre velocidade e distância agrupadas por K-Means
 
-![][image8]
+![Figura03](../outputs/AED_GPS_FULL/cluster_distxvel.png)
 
 ## *3.3 Geometria global versus estrutura matricial e padrões locais*
 
