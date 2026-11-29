@@ -37,12 +37,12 @@ Após tratamento dos trajetos, foram extraídos três atributos operacionais e f
 
 	Para viabilizar o processamento pelos algoritmos de aprendizado não supervisionado, os registros foram organizados em uma matriz de dados $X\ \in \ {R}^{40x3}$
 
-$\mathbf{X} = \begin{bmatrix} 
+$$\mathbf{X} = \begin{bmatrix} 
 x_{1,1} & x_{1,2} & x_{1,3} \\ 
 x_{2,1} & x_{2,2} & x_{2,3} \\ 
 \vdots & \vdots & \vdots \\ 
 x_{40,1} & x_{40,2} & x_{40,3} 
-\end{bmatrix}$
+\end{bmatrix}$$
 
 <p>Onde cada linha $i\in \ \{1,\ 2,\ ...,\ 40\}$ representa um trajeto individual e cada coluna $j\in \ \{1,\ 2,\ 3\}$ representa um dos atributos operacionais extraídos (velocidade média, tempo e distância). Antes do agrupamento, os atributos foram normalizados (média zero e desvio padrão unitário) para assegurar que variáveis em escalas numéricas distintas e evitar distorções nos cálculos matemáticos.</p>
 	
