@@ -1,8 +1,8 @@
 # **Uso comparativo entre os algoritmos de Biclustering e K-Means para análise de dados de GPS**
 
-Esther Dantas1, Kayllane Costa Melo1, Larissa Carvalho1, Leonardo Ribeiro1
+Esther Dantas<sup>1</sup>, Kayllane Costa Melo<sup>1</sup>, Larissa Carvalho<sup>1</sup>, Leonardo Ribeiro<sup>1</sup>
 
-1 Curso tecnólogo em Ciência de Dados e Inteligência Artificial, Instituto Federal de Mato Grosso \- IFMT, Várzea Grande, Mato Grosso, Brasil.
+<sup>1</sup> Curso tecnólogo em Ciência de Dados e Inteligência Artificial, Instituto Federal de Mato Grosso - IFMT, Várzea Grande, Mato Grosso, Brasil.
 
 **Palavras-chave:** Trajetórias de GPS; Mobilidade Urbana; *K-Means*; *Biclustering*.
 
