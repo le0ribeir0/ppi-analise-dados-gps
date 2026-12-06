@@ -22,10 +22,10 @@ Dados de GPS capturados em diferentes dias e horários durante o deslocamento em
 ```text
 ├── script/
 │   └── analise_gps_biclustering_kmeans.ipynb   # Notebook principal (Google Colab)
-├── data/                                       # Arquivos .gpx (não versionar dados sensíveis! LGPD)
+├── data/                                       # Arquivos .gpx (dados sensíveis! não versionar, LGPD)
 ├── outputs/
 │   └── AED_GPS_Leonardo/                       # Gráficos gerados na análise exploratória
-├── relatorio/                                  # Versões do relatório final em artigo científico
+├── relatorio/                                  # Arquivos do relatório final em artigo científico
 └── README.md
 ```
 
@@ -37,6 +37,6 @@ Leonardo — Coleta GPX, AED, processamento, estruturação
 
 Kayllane — Coleta GPX, estruturação
 
-Membro 3 — 
+Larissa — Coleta GPX, estruturação
 
-Membro 4 — 
+Esther — 
